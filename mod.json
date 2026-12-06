@@ -1,0 +1,186 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"version": "v1.5.3",
+	"id": "ai.cbf-assist",
+	"name": "Click Between Frames (Assist)",
+	"developers": ["syzzi", "lilWC", "n1tr0rmx"],
+	"description": "Click Between Frames with timing assists: input offset and a predictive input buffer.",
+	"incompatibilities": {
+		"zmx.cbf-lite": ">=1.0.0",
+		"syzzi.click_between_frames": ">=1.0.0"
+	},
+	"tags": [
+		"performance",
+		"gameplay",
+		"enhancement"
+	],
+	"settings": {
+		"assist-category": {
+			"name": "Timing Assists",
+			"type": "title"
+		},
+		"assist-offset-ms": {
+			"name": "Input Timing Offset (ms)",
+			"description": "Shifts every click and release by this many milliseconds. Negative = inputs register earlier, positive = later. Use it to compensate for mouse/monitor latency. 0 = off.",
+			"type": "float",
+			"default": 0.0,
+			"min": -30.0,
+			"max": 30.0
+		},
+		"assist-buffer": {
+			"name": "Predictive Buffer",
+			"description": "Delays a click by a few ticks when clicking right away would hit a hazard but a slightly later click would clear it. Windows only. Not used in ship, dual or 2-player mode, and only works while CBF is enabled.",
+			"type": "bool",
+			"default": true
+		},
+		"assist-buffer-normal": {
+			"name": "Buffer: normal modes (ticks)",
+			"description": "Maximum ticks a click can be delayed in cube, ball, UFO, robot, spider and swing. 4 ticks = 1 frame at 60 FPS (10 = 2.5 frames). Higher = more forgiving, lower = fewer delayed clicks.",
+			"type": "int",
+			"default": 10,
+			"min": 0,
+			"max": 24
+		},
+		"assist-buffer-wave": {
+			"name": "Buffer: wave (ticks)",
+			"description": "Maximum ticks a wave press or release can be delayed around a spike or saw. Lower this if wave turns feel late. 0 turns wave buffering off.",
+			"type": "int",
+			"default": 6,
+			"min": 0,
+			"max": 24
+		},
+		"assist-buffer-release": {
+			"name": "Buffer releases (wave/robot)",
+			"description": "Also run the lookahead when you let go of the button in wave and robot (release forgiveness).",
+			"type": "bool",
+			"default": true
+		},
+		"assist-spam-interval": {
+			"name": "Spam: rapid click gap (ticks)",
+			"description": "Wave inputs closer together than this many ticks count as rapid. Higher detects slower spam.",
+			"type": "int",
+			"default": 10,
+			"min": 1,
+			"max": 24
+		},
+		"assist-spam-streak": {
+			"name": "Spam: rapid inputs needed",
+			"description": "How many rapid wave inputs in a row switch the buffer off for that burst. Lower = spam is responsive sooner, but quick two-click dodges get less help.",
+			"type": "int",
+			"default": 2,
+			"min": 1,
+			"max": 6
+		},
+		"assist-catch-up": {
+			"name": "Spam: catch-up lag (ticks)",
+			"description": "After a delayed click, the clicks that follow may lag at most this many ticks behind your real click. Lower = more responsive during bursts.",
+			"type": "int",
+			"default": 2,
+			"min": 1,
+			"max": 8
+		},
+		"assist-safe-mode": {
+			"name": "No progress while assists are on",
+			"description": "Like Safe Mode, but only while the input offset is not 0 or the Predictive Buffer is on: disables progress & stats on rated levels.",
+			"type": "bool",
+			"default": true
+		},
+		"functionality-category": {
+			"name": "Functionality",
+			"type": "title"
+		},
+		"soft-toggle": {
+			"name": "Disable CBF",
+			"description": "Disable CBF/CoS without needing to restart GD. This option does not disable physics bypass if you have it enabled!",
+			"type": "bool",
+			"default": false
+		},
+		"safe-mode": {
+			"name": "Safe Mode",
+			"description": "Disable progress & stats on rated levels.",
+			"type": "bool",
+			"default": false
+		},
+		"click-on-steps": {
+			"name": "Click on Steps",
+			"description": "Only register inputs with 240TPS precision. Should have identical physics to vanilla.",
+			"type": "bool",
+			"default": false
+		},
+		"performance-category": {
+			"name": "Performance",
+			"type": "title",
+			"platforms": ["win"]
+		},
+		"mouse-fix": {
+			"name": "Reduce Mouse Lag",
+			"description": "Reduce lag when using high polling rate mice.\nExperimental, may break things.",
+			"type": "bool",
+			"default": false,
+			"platforms": ["win"]
+		},
+		"precision-fix": {
+			"name": "Precision Fix",
+			"description": "Improve input precision by preventing framerate desync.\nExperimental, may break things.",
+			"type": "bool",
+			"default": true,
+			"platforms": ["win"]
+		},
+		"pb-category": {
+			"name": "Physics Bypass",
+			"type": "title",
+			"platforms": ["win"]
+		},
+		"physics-bypass": {
+			"name": "Enable Physics Bypass",
+			"description": "Reduces stuttering on some FPS values. Active even if \"Disable CBF\" is checked.\n\nTHIS WILL ALTER PHYSICS AND MAY BREAK SOME LEVELS! DON'T USE THIS IF YOUR LIST/LEADERBOARD BANS PHYSICS BYPASS!",
+			"type": "bool",
+			"default": false,
+			"platforms": ["win"]
+		},
+		"bypass-mode": {
+			"name": "Physics Bypass Mode",
+			"description": "2.2 mode means as few collision checks per frame as possible (with a minimum of 240 checks per second).\n\n2.1 mode means 4 collision checks per frame at 60fps or above",
+			"type": "string",
+			"one-of": ["2.2", "2.1"],
+			"default": "2.2",
+			"platforms": ["win"]
+		},
+		"linux-category": {
+			"name": "Linux",
+			"type": "title",
+			"platforms": ["win"]
+		},
+		"wine-workaround": {
+			"name": "Wine Workaround",
+			"description": "Wine doesn't let you get keyboard input between frames, so this is a workaround. However, it may not work properly on some PCs.\n\nOnly disable if experiencing issues (and don't play with keyboard if you disable it).",
+			"type": "bool",
+			"default": true,
+			"requires-restart": true,
+			"enable-if": "saved:you-must-be-on-linux-to-change-this",
+			"platforms": ["win"]
+		},
+		"right-click": {
+			"name": "Right Click P2",
+			"description": "Use right click for player 2 jump.",
+			"type": "bool",
+			"default": false,
+			"enable-if": "saved:you-must-be-on-linux-to-change-this && wine-workaround",
+			"platforms": ["win"]
+		}
+	},
+	"links": {
+		"source": "https://github.com/theyareonit/Click-Between-Frames"
+	},
+	"resources": {
+		"files": [
+			"resources/linux-input.so"
+		]
+	}
+}
